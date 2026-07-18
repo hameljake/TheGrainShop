@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
+/* Baseline + brand tokens (brand agent may refine further) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-cream: #f5f0e8;
+  --color-paper: #faf8f4;
+  --color-ink: #1a1814;
+  --color-muted: #6b6560;
+  --color-ink-muted: #6b6560;
+  --color-accent: #8b4513;
+  --color-accent-soft: #e8d5c4;
+  --color-warm: #c4a574;
+  --color-shadow: #2a2520;
+  --color-border: #d4cec4;
+
+  --color-personalized-bg: #f0ebe3;
+  --color-personalized-accent: #6b3a1f;
+  --color-confidence-high: #4a6741;
+  --color-confidence-medium: #8b7355;
+  --color-confidence-low: #9b8b7a;
+
+  --font-serif-family: "Cormorant Garamond", Georgia, serif;
+  --font-sans-family: "DM Sans", system-ui, sans-serif;
+  --font-display: var(--font-serif-family);
+  --font-body: var(--font-sans-family);
+
+  --radius-grain: 0.375rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.75rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-grain: 1.5rem;
+
+  --shadow-card: 0 1px 3px rgba(26, 24, 20, 0.08);
+  --shadow-elevated: 0 8px 24px rgba(26, 24, 20, 0.12);
+  --duration-grain: 400ms;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-grain-cream: var(--color-cream);
+  --color-grain-paper: var(--color-paper);
+  --color-grain-ink: var(--color-ink);
+  --color-grain-muted: var(--color-muted);
+  --color-grain-accent: var(--color-accent);
+  --color-grain-warm: var(--color-warm);
+  --color-grain-shadow: var(--color-shadow);
+
+  --font-serif: var(--font-serif-family);
+  --font-sans: var(--font-sans-family);
+
+  --radius-grain: var(--radius-grain);
+  --shadow-card: var(--shadow-card);
+  --shadow-elevated: var(--shadow-elevated);
+  --transition-duration-grain: var(--duration-grain);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif-family);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .disclaimer {
+    border-radius: var(--radius-grain);
+    border: 1px solid color-mix(in srgb, var(--color-warm) 30%, transparent);
+    background: color-mix(in srgb, var(--color-cream) 50%, transparent);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .disclaimer-strong {
+    font-weight: 500;
+    color: color-mix(in srgb, var(--color-ink) 80%, transparent);
+  }
+
+  .state-default {
+    --section-bg: var(--color-paper);
+    --section-accent: var(--color-accent);
+  }
+
+  .state-personalized {
+    --section-bg: var(--color-personalized-bg);
+    --section-accent: var(--color-personalized-accent);
+  }
+
+  .confidence-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .confidence-high {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  .confidence-medium {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .confidence-low {
+    background: #e7e5e4;
+    color: #57534e;
+  }
 }

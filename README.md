@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Grain Shop
 
-## Getting Started
+AI-native conceptual film storefront (portfolio / demo). Non-commercial — no cart, checkout, or real inventory.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) + TypeScript
+- Tailwind CSS v4 + Framer Motion
+- Zod + OpenAI (server-only curation API)
+- Vitest (ranking + schema tests)
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Edit `.env.local` and set the server-only key for AI curation:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+OPENAI_API_KEY=sk-...
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Without a key, curation falls back to deterministic ranking and curated fallback experiences. Never commit `.env.local` or use a `NEXT_PUBLIC_` prefix for this key.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev           # http://localhost:3000
+npm run build         # production build (TypeScript checked)
+npm run start         # serve production build
+npm run lint
+npm run format
+npm run test          # vitest unit tests
+npm run qa:catalog    # verify catalog IDs, slugs, image paths
+npm run generate:images  # regenerate placeholder JPEGs
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/                 # routes + layout
+components/
+  adaptive/          # AdaptiveStorefront (personalized homepage)
+  film/              # FilmCard, FilmGrid
+  input/             # IntentComposer
+  layout/            # Header, Footer, Container
+  ui/                # Button, LoadingIndicator, re-exports
+data/                # films, photographs, personas, fallbacks
+lib/                 # ranking, schemas, OpenAI, curation
+types/
+public/images/
+  films/             # product placeholders ({slug}.jpg)
+  photos/            # sample photo placeholders ({id}.jpg)
+```
 
-## Deploy on Vercel
+## Swapping placeholder imagery
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Replace image files in place — no schema changes required:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Asset | Path | Notes |
+|-------|------|-------|
+| Film boxes | `public/images/films/{slug}.jpg` | Match slug in `data/films.ts` |
+| Sample photos | `public/images/photos/{id}.jpg` | Match id in `data/photographs.ts` |
+
+Run `npm run qa:catalog` after swapping to verify paths and references.
+
+## Deploying to Vercel
+
+1. Push the repo to GitHub and import in Vercel.
+2. Add environment variable: `OPENAI_API_KEY` (Production + Preview).
+3. Build command: `npm run build` (default). Output: Next.js.
+4. The `/api/curate` route runs server-side; without the key, fallbacks still work in production.
+5. OG metadata and favicon are configured in `app/layout.tsx` and `app/icon.svg`.
+
+## Disclaimer
+
+Demo and portfolio project only. Film names are used for educational illustration; no manufacturer affiliation. AI-generated copy is grounded in a local catalog — verify technical details before shooting.
